@@ -1,0 +1,13 @@
+# API Keys
+backend/.env
+
+# Python environment
+backend/.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment files
+.env
