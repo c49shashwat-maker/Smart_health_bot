@@ -1,5 +1,11 @@
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
+
 export async function sendChatMessage(message, history, provider) {
-  const response = await fetch('/api/chat', {
+  const url = API_BASE.endsWith('/') 
+    ? `${API_BASE}chat` 
+    : (API_BASE.endsWith('/api') ? `${API_BASE}/chat` : `${API_BASE}/api/chat`);
+
+  const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message, history, provider }),
