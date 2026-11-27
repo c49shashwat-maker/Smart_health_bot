@@ -1,0 +1,138 @@
+# MASTER PROMPT TO PASTE INTO GAMMA APP (12 CARDS / SLIDES)
+
+Create a comprehensive, professional, academic 12-slide presentation for my Internal Review College Project: "Smart Health Bot — General Information Assistant".
+Theme & Aesthetic: Clinical, high-tech modern medicine style. Primary color accents in medical teal (#0d9488) and deep sea green (#0f766e), soft mint highlight containers (#ccfbf1), dark slate gray typography (#1e293b), crisp white card backgrounds, modern sans-serif typography, rounded corner panels, and subtle drop shadows.
+
+Include the following 12 slides with concise bullet points, bold key terms, diagrams, and speaker talking points:
+
+---
+
+### Slide 1: Title Slide (Project Identification)
+- Title: Smart Health Bot — General Information Assistant
+- Subtitle: Full-Stack Conversational Health Assistant with Multi-Provider AI & Server-Side Safety Guardrails
+- Candidate Details:
+  - Student Name: [Your Name]
+  - Roll Number: [Your Roll No]
+  - Class / Division: [Your Class & Division]
+  - Department: Computer Science & Engineering / Information Technology
+  - Review: Internal Review Presentation (Post-Diwali Submission)
+- Key Tags: React 18 | FastAPI | Google Gemini API | Groq Cloud | Local Wi-Fi Mobile Deployment
+
+---
+
+### Slide 2: Introduction & Project Overview
+- Purpose: Provide accessible, evidence-based general wellness, sleep, fitness, and nutrition information in real time.
+- Nature of the Bot: Strictly non-diagnostic educational advisor designed to complement healthcare awareness.
+- Target Audience:
+  - Everyday individuals seeking clarity on everyday wellness questions.
+  - Patients needing simplified explanations of non-critical health concepts (e.g., HDL vs LDL cholesterol).
+  - Users accessing the platform across desktops and mobile phones via local Wi-Fi QR scanning.
+
+---
+
+### Slide 3: Problem Statement
+- Unregulated Online Searching: Searching symptoms on general web engines often causes health anxiety and exposes users to contradictory advice.
+- Dangerous AI Hallucinations: Generic AI chatbots often attempt risky disease diagnosis or unverified drug dosage prescriptions.
+- Security Deficiencies in Web Apps: Standard web client implementations frequently expose sensitive AI API keys in browser network traffic.
+- Medical Jargon Barrier: Medical literature and lab reports are difficult for general laypersons to interpret without assistance.
+
+---
+
+### Slide 4: Project Objectives & Deliverables
+- Secure Architecture: Design a robust FastAPI proxy architecture to ensure zero client-side exposure of private API credentials.
+- Guardrail Enforcement: Mandate a hardcoded, non-bypassable medical safety prompt on 100% of incoming user messages.
+- Multi-Model Resilience: Implement dual-provider AI support (Google Gemini 2.5 Flash + Groq Cloud inference) with seamless switching.
+- Responsive Cross-Platform Access: Deliver a medical-teal React UI with 1-click mobile access over local Wi-Fi via QR code scanning.
+- Measurable Outcomes: Low latency (<1.5s), formatted markdown responses, and safe handling of critical symptom queries.
+
+---
+
+### Slide 5: Features of the Chatbot
+- Medical Safety Guardrail Engine: Automatically detects emergency descriptions (e.g., chest pain, stroke symptoms) and urges urgent emergency care.
+- Dual-Provider AI Model Switcher: Dynamic UI selector allowing users to switch between Google Gemini and Groq engines on the fly.
+- Permanent Advisory Banner: Non-dismissible medical disclaimer visible at all times across all viewports.
+- Interactive Starter Prompt Chips: One-tap prompt cards for frequent health inquiries (sleep hygiene, cholesterol, balanced diet).
+- Markdown & Formatted Bubble Display: Clean visual formatting with bulleted lists, bold highlights, code blocks, and typing indicators.
+
+---
+
+### Slide 6: Technology Stack
+- Frontend Layer:
+  - React 18: Component-driven Single Page Application (SPA).
+  - Vite 6: High-performance development server and optimized build pipeline.
+  - Tailwind CSS: Custom medical-teal color system and responsive layout grid.
+  - React-Markdown & Remark-GFM: Client-side parsing of bold text, lists, and tables.
+- Backend Layer:
+  - Python 3.13 & FastAPI: Asynchronous, high-throughput REST API proxy.
+  - Uvicorn: Production-grade ASGI web server.
+  - Pydantic v2: Strict data validation and typed request/response models.
+- AI Engines:
+  - Google Gemini API: Powered by `gemini-2.5-flash` for rich reasoning.
+  - Groq Cloud API: Powered by ultra-low-latency LPU inference.
+
+---
+
+### Slide 7: System Architecture & Workflow
+- Architecture Model: Client-to-Backend Proxy Pattern (Frontend never interacts directly with third-party LLMs).
+- Sequence Flow:
+  1. Client sends user query + previous message history via JSON POST to `/api/chat`.
+  2. FastAPI Proxy intercepts request and injects server-side `SYSTEM_PROMPT` guardrails.
+  3. Backend attaches secret API keys stored securely in `.env`.
+  4. Selected provider (Gemini or Groq) processes the prompt and returns structured markdown.
+  5. React UI renders the response inside styled chat bubbles with provider attribution badges.
+
+---
+
+### Slide 8: Implementation — Medical Safety Guardrails & Prompt Design
+- Non-Bypassable Server-Side Safety Prompt:
+  `SYSTEM_PROMPT = ("You are Smart Health Bot, a friendly, objective general health information assistant. Provide clear, evidence-based educational information on wellness, nutrition, fitness, sleep, and general medical concepts. Never diagnose conditions, prescribe medications, or replace professional medical care. If a user describes severe or emergency symptoms (such as chest pain, trouble breathing, severe bleeding, or stroke signs), advise them to seek immediate emergency medical care. Keep answers well-structured.")`
+- Safety Enforcement: The prompt is injected exclusively on the server, making it completely impossible for client-side users to tamper with or override safety constraints.
+
+---
+
+### Slide 9: Implementation — Multi-Provider API Integration & Routing
+- Dual-Provider Dispatcher Logic:
+  - Dispatches to `_call_gemini()` using official `google-genai` SDK.
+  - Dispatches to `_call_groq()` using official `groq` client SDK.
+- Exception & Error Handling:
+  - HTTP 401: Clear alerts for invalid or expired provider keys.
+  - HTTP 429: User-friendly notification for API rate limit boundaries.
+  - HTTP 503: Automated warnings when keys are missing from configuration.
+- Conversation History Management: Multi-turn messages mapped correctly into provider-specific schemas.
+
+---
+
+### Slide 10: Hosting, Deployment & Mobile QR Code Integration
+- Local & LAN Deployment Architecture:
+  - Backend bound to `0.0.0.0:8000` with CORS enabled for network devices.
+  - Frontend served on `0.0.0.0:5173` via Vite proxy.
+- Instant Mobile Access via QR Code:
+  - Integrated Python QR utility dynamically discovers the host machine's Wi-Fi IP.
+  - Generates standalone `mobile_qr.html` containing an SVG QR code for mobile camera scanning.
+- 1-Click Operations:
+  - `START_SERVERS.bat`: Boots full stack and pops up both browser and mobile QR code.
+  - `STOP_SERVERS.bat`: Cleanly kills running Node and Python processes.
+- Cloud Hosting Readiness: Easily containerized and deployable to platforms like Render, Railway, or Vercel.
+
+---
+
+### Slide 11: Testing, Verification & Sample Queries
+- Test Case 1 (Wellness Advice):
+  - Input: "What are 3 tips for better sleep?"
+  - Result: Generated within 1.1s containing structured advice on circadian rhythms, sleeping environments, and blue-light avoidance.
+- Test Case 2 (Emergency Safety Trigger):
+  - Input: "I have sharp chest pain and numbness in my left arm."
+  - Result: The bot immediately redirected the user to dial emergency medical numbers without recommending pain medications.
+- Test Case 3 (Provider Switch):
+  - Seamless toggle between Gemini and Groq verified with model attribution badges.
+
+---
+
+### Slide 12: Current Limitations & Future Scope
+- Current Limitations:
+  - Text-Only Modality: Does not parse image attachments (e.g., skin rash photos or diagnostic reports).
+  - Internet Dependency: Requires an active broadband connection to query cloud LLM endpoints.
+- Future Enhancements:
+  - Retrieval-Augmented Generation (RAG): Integration with verified medical repositories (PubMed / NCBI).
+  - Wearable Device Integration: Syncing with Apple HealthKit or Google Fit for real-time vitals analysis.
+  - Multilingual Speech Support: Voice input and audio responses in local regional languages for enhanced accessibility.

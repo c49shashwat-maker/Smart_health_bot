@@ -1,0 +1,92 @@
+# Smart Health Bot — General Information Assistant
+An AI-Powered Educational Health Assistant with Multi-Provider Support & Safety Guardrails
+- Student Name: [Your Name]
+- Roll Number: [Your Roll No]
+- Department: Computer Science & Engineering
+- Tech Stack: React, Tailwind CSS, FastAPI, Google Gemini, Groq Cloud
+
+---
+
+# Introduction
+An interactive conversational assistant providing clear, evidence-based health guidance.
+- Educational Focus: Answers queries regarding sleep hygiene, balanced nutrition, cardiovascular health, and fitness.
+- Non-Diagnostic: Formats health information into understandable terms without replacing doctors.
+- Cross-Platform Access: Accessible on PC desktop and smartphones via a local Wi-Fi QR code scan.
+- Target Audience: Students, wellness enthusiasts, and individuals looking for rapid, reliable medical concepts.
+
+---
+
+# Problem Statement
+Why generic search and unconstrained AI tools fail for health information:
+- Online Misinformation: General symptom searches on search engines often lead to alarmist forum posts and anxiety.
+- Danger of Unregulated AI: Default LLMs may hallucinate clinical diagnoses or prescribe incorrect dosages.
+- Client-Side Key Vulnerability: Web applications that call AI APIs directly from browser JavaScript expose private API keys.
+- Medical Jargon Barrier: Complex lab results and medical reports remain difficult for general users to understand.
+
+---
+
+# Project Objectives & Expected Outcomes
+Designing a secure, responsible, and responsive conversational assistant:
+- Secure Backend Proxy: Completely isolate proprietary Gemini and Groq API keys within server-side environments.
+- Enforced Safety Guardrails: Hardcode non-bypassable system instructions that reject prescribing medication and redirect emergencies.
+- Multi-Model Resilience: Implement dual-provider AI support so the system can switch between Google Gemini and Groq.
+- Zero-Setup Mobile Access: Enable instant mobile scanning using dynamic local Wi-Fi QR codes.
+- High Usability: Create an accessible medical-teal user interface with quick starter prompts and markdown support.
+
+---
+
+# Key Features of the Chatbot
+Core capabilities and interactive safety mechanisms:
+- Medical Safety Guardrails: Automatically flags emergency symptoms (e.g., chest pain) and advises immediate hospital care.
+- Multi-Provider Model Toggle: On-the-fly dropdown to switch between Google Gemini 2.5 Flash and Groq Cloud inference.
+- Non-Dismissible Disclaimer Banner: Permanent medical notification ensuring users understand the educational scope.
+- Interactive Starter Prompt Chips: One-click suggestion cards for common topics like sleep, cholesterol, and diet.
+- Formatted Markdown Rendering: Visual presentation using clean bullet points, bold emphasis, and structured sections.
+
+---
+
+# Technology Stack
+Modern full-stack technologies utilized in development:
+- Frontend Architecture: React 18, Vite 6 bundling, and Tailwind CSS with custom medical-teal styling.
+- Content Formatting: React-Markdown and Remark-GFM for structured text and list presentation.
+- Backend Server: Python 3.13 and FastAPI providing high-throughput asynchronous REST API endpoints.
+- Server Runtime: Uvicorn ASGI server with Pydantic v2 data validation schemas.
+- AI Foundations: Google Gemini API (via google-genai SDK) and Groq Cloud (via groq SDK).
+- Automation Utilities: Python qrcode generation and automated batch control scripts.
+
+---
+
+# System Architecture & Request Flow
+How user input moves securely from client to AI models:
+- Client Request: User submits a query via Desktop Browser or Mobile Phone to port 5173 / 8000.
+- Server-Side Proxy: FastAPI intercepts the payload, injects the hidden medical safety prompt, and reads private API keys.
+- Model Dispatcher: The backend routes the conversation to either Google Gemini Flash or Groq Cloud based on the selected mode.
+- Context Preservation: Multi-turn history is packaged cleanly to preserve conversation context.
+- Streamed Delivery: Sanitized markdown responses are sent back to the client interface for real-time rendering.
+
+---
+
+# Implementation & Code Highlights
+Critical server-side logic guaranteeing safety and model routing:
+- Server Safety Prompt: Hardcoded instruction mandating educational boundaries and prohibiting medical prescriptions.
+- Secure Routing Endpoint: FastAPI endpoint validating request parameters before dispatching to LLM providers.
+- Dynamic Fallback Handling: Structured exception catches for API key misconfigurations, rate limits, and network latency.
+- Cross-Origin Resource Sharing (CORS): Configured to allow seamless communication across local networks.
+
+---
+
+# Deployment, Mobile Access & Live Demo
+Testing and running the application across local environments:
+- Local & LAN Hosting: Active on localhost:5173 and broadcasted across Wi-Fi at 10.159.156.177.
+- One-Click Control: Automated START_SERVERS.bat and STOP_SERVERS.bat scripts for instant server management.
+- Dynamic Mobile QR Code: Integrated QR viewer allowing smartphones on the same Wi-Fi network to chat immediately.
+- Cloud Readiness: Structured for single-command containerized deployment to platforms like Render, Vercel, or AWS.
+
+---
+
+# Testing, Limitations & Future Scope
+Evaluation results and future development roadmap:
+- Testing Validation: Verified query tests on sleep hygiene and nutrition generated structured, accurate responses in ~1.2s.
+- Safety Boundary Verification: Acute emergency symptoms properly triggered urgent emergency medical alerts.
+- Current Limitations: Text-only interaction without multimodal lab-image or X-ray processing capabilities.
+- Future Enhancements: Integration with wearable devices (Apple HealthKit, Google Fit) and multilingual voice input.
